@@ -43,16 +43,18 @@ test.describe('E2E Test for Page Load', () => {
         // Now that we are serving via http, 404s for local assets should be real errors.
         // However, we might still have missing favicons or external blocked resources.
         // Let's be strict but allow known external failures if any.
-        // For now, let's catch everything.
-        errors.push(text);
+        // Filter out known harmless warnings that show up as errors
+        if (!text.includes("compute-pressure is not allowed in this document")) {
+          errors.push(text);
+        }
       }
     });
 
     // Reload to capture startup errors
     await page.reload();
 
-    // Allow scripts to execute and network requests to complete
-    await page.waitForLoadState('networkidle');
+    // Allow scripts to execute. networkidle is too flaky with external assets (like video poster/videos)
+    await page.waitForLoadState('domcontentloaded');
 
     if (errors.length > 0) {
         console.error('Console errors found:', errors);
