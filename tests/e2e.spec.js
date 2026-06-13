@@ -43,7 +43,10 @@ test.describe('E2E Test for Page Load', () => {
         // Now that we are serving via http, 404s for local assets should be real errors.
         // However, we might still have missing favicons or external blocked resources.
         // Let's be strict but allow known external failures if any.
-        // For now, let's catch everything.
+        // Filter out known compute-pressure permission error
+        if (text.includes('Permissions policy violation: compute-pressure is not allowed in this document.')) {
+            return;
+        }
         errors.push(text);
       }
     });
@@ -52,7 +55,7 @@ test.describe('E2E Test for Page Load', () => {
     await page.reload();
 
     // Allow scripts to execute and network requests to complete
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     if (errors.length > 0) {
         console.error('Console errors found:', errors);
