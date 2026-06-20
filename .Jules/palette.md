@@ -1,3 +1,6 @@
 ## 2024-05-24 - Focus Visibility using Utility Classes
 **Learning:** Adding accessible focus states to interactive UI elements that lack them is critical for keyboard navigation. Using existing Tailwind utility classes (e.g., `focus-visible:ring-2`, `focus-visible:outline-none`, `focus-visible:ring-{color}`) provides an immediate, semantic way to introduce focus visibility without creating custom CSS overrides, keeping the styling tightly coupled to the component architecture.
 **Action:** When working in codebases that utilize Tailwind CSS, always prioritize `focus-visible` utility classes for accessible focus styling on interactive elements (buttons, links) rather than relying on custom CSS styles.
+## 2026-06-20 - Adding 'Skip to Main Content' Link
+**Learning:** For heavy single-page applications or complex sites, adding a 'skip to main content' link right after the `<body>` tag is a crucial accessibility win. Using existing Tailwind utilities like `sr-only` alongside `focus-visible:not-sr-only` and `focus-visible:ring-2` creates an elegant and functional bypass link for keyboard users without needing extra custom CSS.
+**Action:** Always include a bypass link early in the DOM when adding major layout changes or when retrofitting accessibility into navigation-heavy projects.
