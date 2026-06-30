@@ -1,3 +1,7 @@
 ## 2024-05-24 - Focus Visibility using Utility Classes
 **Learning:** Adding accessible focus states to interactive UI elements that lack them is critical for keyboard navigation. Using existing Tailwind utility classes (e.g., `focus-visible:ring-2`, `focus-visible:outline-none`, `focus-visible:ring-{color}`) provides an immediate, semantic way to introduce focus visibility without creating custom CSS overrides, keeping the styling tightly coupled to the component architecture.
 **Action:** When working in codebases that utilize Tailwind CSS, always prioritize `focus-visible` utility classes for accessible focus styling on interactive elements (buttons, links) rather than relying on custom CSS styles.
+
+## 2026-06-30 - Custom Modal Keyboard Interactions and Focus Management
+**Learning:** Custom interactive components (like dynamic gallery lightboxes) often omit crucial keyboard accessibility. Adding ARIA attributes (`tabindex`, `role`, `aria-label`) and `keydown` event listeners for 'Enter'/'Space' enables access. More importantly, focus management is essential: capturing `document.activeElement` before opening, shifting focus inside the modal with a short `setTimeout` to ensure readiness, and restoring the original focus upon closure prevents keyboard users from losing their place in the document flow.
+**Action:** When implementing or modifying custom modals, ensure full keyboard operability (Open, Close via Escape/Button) and strict focus management (capture, shift, restore) to maintain a seamless non-visual experience.
