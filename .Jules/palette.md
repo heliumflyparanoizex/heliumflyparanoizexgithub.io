@@ -1,3 +1,6 @@
 ## 2024-05-24 - Focus Visibility using Utility Classes
 **Learning:** Adding accessible focus states to interactive UI elements that lack them is critical for keyboard navigation. Using existing Tailwind utility classes (e.g., `focus-visible:ring-2`, `focus-visible:outline-none`, `focus-visible:ring-{color}`) provides an immediate, semantic way to introduce focus visibility without creating custom CSS overrides, keeping the styling tightly coupled to the component architecture.
 **Action:** When working in codebases that utilize Tailwind CSS, always prioritize `focus-visible` utility classes for accessible focus styling on interactive elements (buttons, links) rather than relying on custom CSS styles.
+## 2024-05-24 - Playwright Test Result Artifacts
+**Learning:** Running `playwright test` or `pnpm test` automatically generates a `test-results/` directory containing artifacts like `.last-run.json`. These files can pollute the working directory and cause code review or commit processes to flag unintended file modifications.
+**Action:** Always ensure that generated test artifacts (like the `test-results/` directory) are either ignored in `.gitignore` or explicitly removed/restored using `git restore --staged` and `rm -rf` before submitting a pull request to keep the commit history clean and focused on the intended code changes.
