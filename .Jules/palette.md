@@ -1,3 +1,6 @@
 ## 2024-05-24 - Focus Visibility using Utility Classes
 **Learning:** Adding accessible focus states to interactive UI elements that lack them is critical for keyboard navigation. Using existing Tailwind utility classes (e.g., `focus-visible:ring-2`, `focus-visible:outline-none`, `focus-visible:ring-{color}`) provides an immediate, semantic way to introduce focus visibility without creating custom CSS overrides, keeping the styling tightly coupled to the component architecture.
 **Action:** When working in codebases that utilize Tailwind CSS, always prioritize `focus-visible` utility classes for accessible focus styling on interactive elements (buttons, links) rather than relying on custom CSS styles.
+## 2025-02-14 - Skip-to-content implementation details
+**Learning:** Implementing a skip-to-content link requires careful use of Playwright locators to test focus states without violating strict mode constraints (e.g. using .first when multiple links to  exist). The tailwind `sr-only` and `focus:not-sr-only` classes provide an optimal, zero-custom-CSS way to add this feature.
+**Action:** When creating skip links, always use Tailwind utility classes for hiding/showing on focus, and use specific or `.first` locators in E2E tests when targeting anchors that might be duplicated in navigation menus.
