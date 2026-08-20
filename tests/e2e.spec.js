@@ -10,6 +10,29 @@ test.describe('E2E Test for Page Load', () => {
     await expect(page).toHaveTitle(/Helium Fly ParanoizeX/);
   });
 
+  test('Skip to Content Link Accessibility', async ({ page }) => {
+    // Focus the document body to simulate natural flow, then press Tab
+    await page.locator('body').focus();
+    await page.keyboard.press('Tab');
+
+    const skipLink = page.locator('a[href="#inicio"]').first();
+
+    // The skip link should have focus
+    await expect(skipLink).toBeFocused();
+
+    // Verify it is visible when focused (due to focus:not-sr-only)
+    await expect(skipLink).toBeVisible();
+
+    // Press Enter to activate the skip link
+    await page.keyboard.press('Enter');
+
+    // Wait a brief moment for any potential hash navigation/scroll to occur
+    await page.waitForTimeout(100);
+
+    // Validate that the URL has the hash
+    expect(page.url()).toContain('#inicio');
+  });
+
   test('Preloader Visibility', async ({ page }) => {
     // The preloader fades out quickly. It may already be hidden by the time Playwright checks.
     // Instead of forcing it to be visible, just ensure it exists in the DOM.
